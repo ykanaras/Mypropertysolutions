@@ -26,13 +26,9 @@ input:focus,button:focus-visible{outline:2px solid #111;outline-offset:3px}
 #roster-title{font-size:14px;letter-spacing:.1em;text-transform:uppercase;margin:20px 0 10px;font-weight:normal}
 #roster{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:17px}
 #roster .selected{font-weight:bold} .note{font-size:14px;margin:20px 0 0;color:#333;font-style:italic}
-.map{display:block;width:100%;max-width:560px;height:auto;margin:auto}
-.map-heading{font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:24px 0 8px;font-weight:normal}
-.table circle,.table rect{fill:#fff;stroke:#555;stroke-width:2}.table text{fill:#111;font:bold 24px Georgia,serif;text-anchor:middle;dominant-baseline:middle}.table.active circle,.table.active rect{fill:#111;stroke:#111;stroke-width:5}.table.active text{fill:#fff}.map-label{fill:#333;font:14px Georgia,serif;text-anchor:middle}
 footer{margin-top:30px;padding-top:20px;border-top:1px solid #ddd}.couple{font-size:clamp(34px,6vw,48px)}.date{font-size:clamp(25px,4vw,34px);margin-top:8px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(min-width:550px){#roster{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}}
-@media(max-width:600px){.map-label{font-size:16px}}
 
 #welcome{width:min(410px,calc(100% - 36px));max-width:410px;padding:32px 22px 26px;border:2px solid #111;background:#fff;color:#111;text-align:center;box-shadow:0 12px 50px #0003}
 #welcome::backdrop{background:#0006}
@@ -60,19 +56,45 @@ footer{margin-top:30px;padding-top:20px;border-top:1px solid #ddd}.couple{font-s
 <form method="dialog"><button type="submit" autofocus>Find my table</button></form>
 </dialog>
 <script>
+
 const guests=[{"name":"Michelle Milburn","table":"sweetheart"},{"name":"Yianni Kanaras","table":"sweetheart"},{"name":"Caroline Milburn","table":1},{"name":"Mark Milburn","table":1},{"name":"Lianna Milburn","table":1},{"name":"Lori Bowman","table":1},{"name":"Nancy Godfrey","table":1},{"name":"Ariel Montero","table":1},{"name":"Ricky Montero","table":1},{"name":"Eleni Kanaras","table":2},{"name":"Louis Kanaras","table":2},{"name":"Taiki Kanaras","table":2},{"name":"Irini Barlas","table":2},{"name":"Tasia Barlas","table":2},{"name":"Angeliki Barlas","table":2},{"name":"George Barlas","table":2},{"name":"Yianni Barlas","table":2},{"name":"Pete Manzouranis","table":2},{"name":"Gail Manzouranis","table":2},{"name":"Olivia Johnston","table":3},{"name":"Bailey Johnston","table":3},{"name":"Guy Palmeri","table":3},{"name":"Melinda Palmeri","table":3},{"name":"Mackie Palmeri","table":3},{"name":"Collin Palmeri","table":3},{"name":"Zoe Barclay","table":3},{"name":"Colby Barclay","table":3},{"name":"Gary Reiff","table":3},{"name":"Katie Wigington","table":3},{"name":"Tommy Kanaras","table":4},{"name":"Margaret Kanaras","table":4},{"name":"Chris Kanaras","table":4},{"name":"Marsha Kramer","table":4},{"name":"Bernie Kramer","table":4},{"name":"Katie Bittner","table":4},{"name":"Jeff Bittner","table":4},{"name":"Marvin Macrides","table":4},{"name":"Deno Kanaras","table":4},{"name":"Crystal Campbell","table":5},{"name":"Thomas Campbell","table":5},{"name":"Sarah Campbell","table":5},{"name":"Larraine Campbell","table":5},{"name":"Charles Campbell","table":5},{"name":"Charles Campbell II","table":5},{"name":"Kathleen Peak","table":5},{"name":"Janette Benner","table":5},{"name":"Alexis Campbell","table":5},{"name":"Nick Kanaras","table":6},{"name":"Louis T Kanaras","table":6},{"name":"George Kanaras","table":6},{"name":"Denise Callahan","table":6},{"name":"Tommy N Kanaras","table":6},{"name":"Justina Colestock","table":6},{"name":"Will Kanaras","table":6},{"name":"Heather Withee","table":6},{"name":"Ben Tabor","table":6},{"name":"Jay Milburn","table":7},{"name":"Ilene Milburn","table":7},{"name":"Karley Milburn","table":7},{"name":"Ben Miller","table":7},{"name":"David Milburn","table":7},{"name":"Dusty Van Den Heuvel","table":7},{"name":"Caleb Milburn","table":7},{"name":"Lauren Milburn","table":7},{"name":"Stephen Milburn","table":7},{"name":"Tierra Milburn","table":7},{"name":"Nico Kanaras","table":8},{"name":"Cassidy Kanaras","table":8},{"name":"Tiffany Scruggs","table":8},{"name":"Tyler Scruggs","table":8},{"name":"Jordan Mensh","table":8},{"name":"Molly Mensh","table":8},{"name":"Alexi Bittner","table":8},{"name":"Alvaro Braun","table":8},{"name":"Alexi Kanaras","table":8},{"name":"Billie Dinglas","table":9},{"name":"Darien Dinglas","table":9},{"name":"Niki Seling","table":9},{"name":"Fred Seling","table":9},{"name":"Emily Bush","table":9},{"name":"David Bush","table":9},{"name":"Autumn Minor","table":9},{"name":"Elijah Minor","table":9},{"name":"Danielle Petty","table":9},{"name":"Billy Morris","table":9},{"name":"Vasili Kanaras","table":10},{"name":"Anna Kanaras","table":10},{"name":"Andrea Kanaras","table":10},{"name":"Craig DeHaven","table":10},{"name":"Canela Germanakos","table":10},{"name":"Chris Germanakos","table":10},{"name":"Paul Pagonakis","table":10},{"name":"Paula Pagonakis","table":10},{"name":"Anna Zigouris","table":10},{"name":"Angelo Pagonakis","table":10},{"name":"Allegra Coursey","table":11},{"name":"Mya Coursey","table":11},{"name":"Holly Rea","table":11},{"name":"George Coursey","table":11},{"name":"Dajia Blount","table":11},{"name":"Jordan Blount","table":11},{"name":"Linda Rivera","table":11},{"name":"Anthony Margillo","table":11},{"name":"Krysangelie Massas Margillo","table":11},{"name":"Wayne Canter","table":12},{"name":"Ava Fafalios","table":12},{"name":"Nicolette Fafolios","table":12},{"name":"Daniel Miller","table":12},{"name":"Julie Kanaras","table":12},{"name":"Gina Kanaras","table":12},{"name":"Randy Kimmett","table":12},{"name":"Donna Orpin","table":12},{"name":"Steven Karas","table":13},{"name":"Kim Karas","table":13},{"name":"Pete Karas","table":13},{"name":"Eleni Najadian","table":13},{"name":"Yasamine Najadian","table":13},{"name":"Rob Myers","table":13},{"name":"Jen Myers","table":13},{"name":"Janie Spurrier","table":13},{"name":"Mark Price","table":13}];
 const tableLabel=t=>t==='sweetheart'?'Sweetheart Table':'Table '+t;
-const input=document.getElementById('guest'),results=document.getElementById('results'),assignment=document.getElementById('assignment'),list=document.getElementById('roster');
+const input=document.getElementById('guest'),results=document.getElementById('results'),assignment=document.getElementById('assignment'),list=document.getElementById('roster'),welcome=document.getElementById('welcome'),announcement=document.getElementById('announcement');
 const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ');
 let selected=null;
 function close(){results.hidden=true;input.setAttribute('aria-expanded','false')}
-function clearSelection(){selected=null;assignment.hidden=true;list.replaceChildren();document.getElementById('announcement').textContent='';document.getElementById('assigned-table').textContent=tableLabel(g.table);document.getElementById('guest-name').textContent=g.name;list.replaceChildren();const tableGuests=guests.filter(other=>other.table===g.table).sort((a,b)=>a.name.localeCompare(b.name));tableGuests.forEach(other=>{const li=document.createElement('li');li.textContent=other.name;if(other.name===g.name)li.className='selected';list.append(li)});assignment.hidden=false;const message=g.name+': '+tableLabel(g.table)+'. '+tableGuests.length+' guests at this table. Seats are not assigned.';document.getElementById('announcement').textContent=message;
-function pick(g){input.value=g.name;close();showTable(g);input.blur();document.getElementById('welcome-message').textContent="We're so happy you're here, "+g.name.split(' ')[0]+"! Thank you for celebrating with us.";if(!welcome.open)welcome.showModal()}
-welcome.addEventListener('close',()=>{document.getElementById('assignment').scrollIntoView({block:'nearest',behavior:'smooth'});});
+function clearSelection(){selected=null;assignment.hidden=true;list.replaceChildren();announcement.textContent=''}
+function showTable(g){
+ selected=g;
+ document.getElementById('assigned-table').textContent=tableLabel(g.table);
+ document.getElementById('guest-name').textContent=g.name;
+ list.replaceChildren();
+ const tableGuests=guests.filter(other=>other.table===g.table).sort((a,b)=>a.name.localeCompare(b.name));
+ tableGuests.forEach(other=>{const li=document.createElement('li');li.textContent=other.name;if(other.name===g.name)li.className='selected';list.append(li)});
+ assignment.hidden=false;
+ announcement.textContent=g.name+': '+tableLabel(g.table)+'. '+tableGuests.length+' guests at this table. Seats are not assigned.';
+}
+function pick(g){
+ input.value=g.name;close();showTable(g);input.blur();
+ document.getElementById('welcome-message').textContent="We're so happy you're here, "+g.name.split(' ')[0]+"! Thank you for celebrating with us.";
+ if(!welcome.open){if(typeof welcome.showModal==='function')welcome.showModal();else welcome.setAttribute('open','')}
+}
+welcome.addEventListener('close',()=>{assignment.scrollIntoView({block:'nearest',behavior:'smooth'})});
 welcome.addEventListener('click',e=>{if(e.target===welcome){const r=welcome.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)welcome.close()}});
-function search(){const q=clean(input.value);results.replaceChildren();if(!q){close();clearSelection();return}const found=guests.filter(g=>q.split(' ').every(part=>clean(g.name).includes(part))).sort((a,b)=>a.name.localeCompare(b.name));const exact=found.find(g=>clean(g.name)===q);if(exact){showTable(exact)}else if(found.length===1){showTable(found[0])}else{clearSelection()}results.hidden=false;input.setAttribute('aria-expanded','true');if(!found.length){const p=document.createElement('p');p.textContent='Name not found. Please check the spelling or ask for assistance.';results.append(p)}found.forEach(g=>{const b=document.createElement('button');b.type='button';const n=document.createElement('span');n.textContent=g.name;const t=document.createElement('small');t.textContent=tableLabel(g.table);b.append(n,t);b.onclick=()=>pick(g);b.onkeydown=e=>{if(e.key==='Escape'){close();input.focus()}if(e.key==='ArrowDown'){e.preventDefault();(b.nextElementSibling||results.firstElementChild).focus()}if(e.key==='ArrowUp'){e.preventDefault();(b.previousElementSibling||input).focus()}};results.append(b)})}
+function search(){
+ const q=clean(input.value);results.replaceChildren();clearSelection();
+ if(!q){close();return}
+ const found=guests.filter(g=>q.split(' ').every(part=>clean(g.name).includes(part))).sort((a,b)=>a.name.localeCompare(b.name));
+ results.hidden=false;input.setAttribute('aria-expanded','true');
+ if(!found.length){const p=document.createElement('p');p.textContent='Name not found. Please check the spelling or ask for assistance.';results.append(p);return}
+ found.forEach(g=>{
+  const b=document.createElement('button');b.type='button';b.textContent=g.name;b.onclick=()=>pick(g);
+  b.onkeydown=e=>{if(e.key==='Escape'){close();input.focus()}if(e.key==='ArrowDown'){e.preventDefault();(b.nextElementSibling||results.firstElementChild).focus()}if(e.key==='ArrowUp'){e.preventDefault();(b.previousElementSibling||input).focus()}};
+  results.append(b)
+ });
+}
 input.addEventListener('input',search);
-input.addEventListener('focus',()=>{if(input.value&&(!selected||clean(input.value)!==clean(selected.name)))search()});
-input.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='ArrowDown'&&!results.hidden){e.preventDefault();results.querySelector('button')?.focus()}if(e.key==='Enter'&&!results.hidden){e.preventDefault();const buttons=results.querySelectorAll('button');if(buttons.length===1)buttons[0].click();else buttons[0]?.focus()}});
+input.addEventListener('focus',()=>{if(input.value&&!selected)search()});
+input.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='ArrowDown'&&!results.hidden){e.preventDefault();results.querySelector('button')?.focus()}if(e.key==='Enter'&&!results.hidden){e.preventDefault();const buttons=results.querySelectorAll('button');const exact=Array.from(buttons).find(b=>clean(b.textContent)===clean(input.value));if(exact)exact.click();else if(buttons.length===1)buttons[0].click();else buttons[0]?.focus()}});
 document.addEventListener('click',e=>{if(!e.target.closest('.search'))close()});
 </script></body></html>
