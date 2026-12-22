@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#0f5ea8">
+  <title>Page Not Found | MY Property Solutions</title>
+  <link rel="icon" href="/images/logo.jpg">
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --text: #1f2937;
+      --muted: #596575;
+      --primary: #0f5ea8;
+      --primary-dark: #0b4a86;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh; min-height: 100svh; margin: 0;
+      display: flex; flex-direction: column;
+      font-family: Arial, Helvetica, sans-serif; color: var(--text);
+      background: var(--bg); line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid #0f5ea8; outline-offset: 5px; }
+    img { display: block; max-width: 100%; }
+    .container { width: min(92%, 1240px); margin: 0 auto; }
+    header { background: #fff; border-bottom: 1px solid var(--border); }
+    .nav { min-height: 92px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 14px; font-size: 1.2rem; font-weight: 800; color: #111827; }
+    .brand img { width: 80px; height: 80px; object-fit: contain; }
+    .nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: clamp(16px, 2.7vw, 36px); font-weight: 600; color: #374151; font-size: .95rem; }
+    .nav-links a:hover, .footer-link:hover { color: var(--primary); text-decoration: underline; }
+    main { flex: 1; display: grid; align-items: center; padding: clamp(32px, 5vw, 76px) 0; }
+    .error-card {
+      position: relative; isolation: isolate; overflow: hidden;
+      min-height: 570px; display: flex; align-items: center;
+      border-radius: 28px; background: #0b4a86;
+      box-shadow: 0 12px 40px rgba(15, 46, 83, .13);
+    }
+    .portrait {
+      position: absolute; inset: 0; z-index: -2; overflow: hidden;
+      background: radial-gradient(ellipse at 78% 42%, #f2f8ff 0%, #c8e0f6 32%, #7aaadd 50%, #185e9d 72%, #0b4a86 100%);
+      display: flex; align-items: flex-end; justify-content: flex-end;
+      padding: 18px 5% 0 0;
+    }
+    .portrait::before {
+      content: ""; position: absolute; right: 7%; bottom: 2%;
+      width: 36%; height: 10%; border-radius: 50%;
+      background: rgba(21, 54, 87, .25); filter: blur(20px);
+    }
+    .portrait img {
+      position: relative; width: auto; height: min(540px, 96%); max-width: 53%;
+      object-fit: contain; object-position: bottom; filter: drop-shadow(0 10px 14px rgba(15, 46, 83, .15));
+    }
+    .error-card::after {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: linear-gradient(90deg, #0b3f73 0%, #0b4a86 27%, rgba(11,74,134,.97) 42%, rgba(11,74,134,.77) 49%, rgba(11,74,134,0) 70%);
+    }
+    .copy {
+      color: #fff; width: 56%; max-width: 670px; padding: clamp(34px, 5vw, 72px);
+    }
+    .error-code {
+      color: #fff; font-size: clamp(4rem, 7.5vw, 6.8rem); line-height: .88;
+      font-weight: 800; letter-spacing: -.065em; margin: 0 0 23px;
+    }
+    h1 { color: #fff; font-size: clamp(2rem, 3.8vw, 3.55rem); letter-spacing: -.04em; line-height: 1.08; margin: 0; max-width: 530px; }
+    .message { color: #f0f6fc; font-size: clamp(1rem, 1.4vw, 1.13rem); line-height: 1.6; max-width: 435px; margin: 21px 0 29px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px 18px; border-radius: 12px; font-weight: 700; font-size: .96rem; text-align: center; }
+    .btn-primary { background: #fff; color: #0b4a86; border: 1px solid #fff; }
+    .btn-primary:hover { background: #e6f2ff; border-color: #e6f2ff; }
+    .btn-light { color: #fff; border: 1px solid rgba(255,255,255,.84); background: rgba(11,63,115,.22); }
+    .btn-light:hover { background: rgba(255,255,255,.16); border-color: #fff; }
+    .error-card a:focus-visible { outline-color: #fff; }
+    .helper { color: #e8f0f9; font-size: .92rem; margin: 24px 0 0; }
+    .helper a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    footer { background: #fff; border-top: 1px solid var(--border); }
+    .footer-content { min-height: 80px; padding: 18px 0; display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: .9rem; gap: 12px 28px; flex-wrap: wrap; }
+    .footer-contact { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+    .footer-link { font-weight: 700; color: var(--primary); }
+    @media (max-width: 900px) {
+      .error-card { min-height: 520px; }
+      .copy { padding: 42px 32px; width: 57%; }
+      .portrait { padding-right: 2%; }
+      .portrait img { max-width: 51%; height: auto; max-height: 95%; }
+      .brand img { width: 62px; height: 62px; }
+      .nav { min-height: 86px; }
+    }
+    @media (max-width: 670px) {
+      .nav { min-height: 76px; gap: 12px; }
+      .brand { font-size: .95rem; gap: 8px; }
+      .brand img { width: 54px; height: 54px; }
+      .nav-links { font-size: .88rem; gap: 12px; }
+      .nav-links .desktop-link { display: none; }
+      main { display: block; padding: 20px 0 32px; }
+      .error-card { --portrait-height: clamp(285px, 69vw, 400px); min-height: 0; border-radius: 21px; text-align: center; }
+      .portrait {
+        align-items: flex-start; justify-content: center; padding: 13px 14px 0;
+        background: radial-gradient(ellipse 100% var(--portrait-height) at 50% 100px, #f5faff 0%, #c7e2fa 50%, #3175b3 89%, #0b4a86 100%);
+      }
+      .portrait::before { display: none; }
+      .portrait img { max-width: 92%; height: var(--portrait-height); max-height: none; object-position: top; }
+      .error-card::after {
+        background: linear-gradient(to bottom, transparent 0, transparent calc(var(--portrait-height) - 107px), rgba(11,74,134,.94) calc(var(--portrait-height) - 18px), #0b4a86 var(--portrait-height), #0b4a86 100%);
+      }
+      .copy { width: 100%; max-width: none; padding: calc(var(--portrait-height) - 22px) 20px 34px; }
+      .error-code { font-size: 4.6rem; margin-bottom: 17px; }
+      h1 { margin-inline: auto; max-width: 430px; font-size: clamp(2rem, 8vw, 2.65rem); }
+      .message { margin: 16px auto 25px; }
+      .actions { justify-content: center; width: 100%; }
+      .btn { flex: 1 1 160px; }
+      .helper { margin-top: 18px; }
+      .footer-content { flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      .footer-contact { justify-content: center; }
+    }
+    @media (prefers-reduced-motion: no-preference) { .btn { transition: background .15s ease, border-color .15s ease; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container nav" aria-label="Main navigation">
+      <a href="/" class="brand"><img src="/images/logo.jpg" alt="" width="80" height="80"><span>MY Property Solutions</span></a>
+      <div class="nav-links">
+        <a class="desktop-link" href="/">Home</a>
+        <a class="desktop-link" href="/Work-With-Us.html">Our Services</a>
+        <a href="/contact.html">Contact Us</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="container error-card" aria-labelledby="not-found-title">
+      <div class="copy">
+        <p class="error-code" aria-label="Error 404">404</p>
+        <h1 id="not-found-title">Looks like this page wandered off.</h1>
+        <p class="message">The page you're looking for may have moved or no longer exists. Let's help you find your way back home.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/">Back to Home <span aria-hidden="true">→</span></a>
+          <a class="btn btn-light" href="https://propertymanage.biz/u65080/rentals/listings">View Available Rentals</a>
+        </div>
+        <p class="helper">Need a little help? <a href="/contact.html">Contact our team.</a></p>
+      </div>
+      <div class="portrait">
+        <img src="/images/404-dog.webp" alt="A black dog tilts its head curiously." width="850" height="1133" fetchpriority="high">
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container footer-content">
+      <span>MY Property Solutions &middot; Serving Cecil &amp; Harford Counties, MD</span>
+      <div class="footer-contact">
+        <a class="footer-link" href="tel:+14435934335">443-593-4335</a>
+        <a class="footer-link" href="/contact.html">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
